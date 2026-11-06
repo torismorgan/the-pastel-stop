@@ -1679,7 +1679,7 @@ button {
 /* laptops and desktops: end the hero a little early so just the top edge of the next section
    peeks in at the bottom of the first screen (a hint that there is more to scroll to).
    The envelope sits low in the hero (hero = 90svh, like the Events page), and on shorter windows it scales down just enough that
-   the opened letter (which rises ~120px below the top) never reaches the menu bar. */
+   the opened letter (which rises ~200px below the top) stays well clear of the menu bar. */
 @media (min-width: 901px) {
   .letter-hero {
     --peek: 10svh; /* same as the Events page: hero is 90svh tall */
@@ -1693,7 +1693,7 @@ button {
     padding-bottom: var(--env-gap);
   }
   .envelope {
-    width: clamp(300px, min(37vw, (100svh - var(--peek) - var(--env-gap) - 120px) / 1.122), 560px);
+    width: clamp(300px, min(37vw, (100svh - var(--peek) - var(--env-gap) - 200px) / 1.122), 560px);
   }
   /* keep the next section's text just below the fold, so only its plain background shows
      (section.letters-intro: needs the extra specificity to beat the base rule further down) */
@@ -1718,6 +1718,12 @@ button {
   .letter__body { font-size: 0.55rem; line-height: 1.25; margin-bottom: 5px; }
   .letter__title { font-size: 1.7rem; margin-bottom: 12px; }
   .letter__eyebrow { margin-bottom: 8px; }
+}
+@container (max-width: 340px) {
+  .envelope__letter { left: 11%; width: 78%; padding-top: 10px; }
+  .letter__body { font-size: 0.5rem; line-height: 1.22; margin-bottom: 4px; }
+  .letter__title { font-size: 1.45rem; margin-bottom: 8px; }
+  .letter__eyebrow { font-size: 0.42rem; margin-bottom: 5px; }
 }
 
 @media (min-width: 641px) and (max-width: 900px) {

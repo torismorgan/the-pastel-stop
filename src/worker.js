@@ -28,8 +28,25 @@ const MOVED = {
   "/policies/privacy-policy": "/privacy",
   "/pages/privacy-policy": "/privacy",
   "/policies/terms-of-service": "/terms",
-  "/pages/terms-of-service": "/terms"
+  "/pages/terms-of-service": "/terms",
+  "/pages/welcome-to-the-pastel-stop-policies": "/terms",
+  "/policies/shipping-policy": "/terms",
+  "/policies/refund-policy": "/terms",
+  "/collections": "/",
+  "/products": "/",
+  "/cart": "/"
 };
+
+// the old Shopify store's product/collection/policy/page URLs: anything under these folders has
+// no equivalent on this site, so it goes to the homepage (exact matches above take priority)
+const MOVED_PREFIXES = ["/products/", "/collections/", "/policies/", "/pages/", "/blogs/", "/cart/"];
+
+function movedTarget(path) {
+  const clean = path.replace(/\/+$/, "") || "/";
+  if (MOVED[clean]) return MOVED[clean];
+  if (MOVED_PREFIXES.some((p) => clean.startsWith(p))) return "/";
+  return null;
+}
 
 // paths that still work normally while WAITLIST_MODE is on
 const GATE_EXEMPT_PREFIXES = ["/admin", "/privacy", "/terms", "/api"];
@@ -84,7 +101,7 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
     try {
-      const moved = MOVED[path.replace(/\/+$/, "")];
+      const moved = movedTarget(path);
       if (moved) return Response.redirect(new URL(moved, url).toString() + url.search, 301);
       if (env.WAITLIST_MODE === "true" && isPageRequest(path) && !isGateExempt(path)) {
         return await waitlistGate(request, env);
