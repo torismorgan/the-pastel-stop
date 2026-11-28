@@ -285,29 +285,6 @@ button {
 .home-page .site-header:not(.is-scrolled) .site-header__cta {
   text-decoration-color: #FFFFF1;
 }
-/* slide 2 (billboard) is light grey/blue, so the header goes burgundy while it is showing */
-.home-page:has(.hero__slide--2.is-active) .site-header:not(.is-scrolled) {
-  color: var(--brand-burgundy);
-}
-.home-page:has(.hero__slide--2.is-active) .site-header:not(.is-scrolled) .site-header__logo .logo-mark {
-  fill: var(--brand-burgundy);
-}
-.home-page:has(.hero__slide--2.is-active) .site-header:not(.is-scrolled) .site-header__cta {
-  text-decoration-color: var(--brand-burgundy);
-}
-/* landscape artwork: the header now sits on the blue sky above the billboard, so the whole header (brandmark included) is cream.
-   To try burgundy instead, change #FFFFF1 below to var(--brand-burgundy). */
-@media (min-width: 901px), (orientation: landscape) {
-  .home-page:has(.hero__slide--2.is-active) .site-header:not(.is-scrolled) {
-    color: #FFFFF1;
-  }
-  .home-page:has(.hero__slide--2.is-active) .site-header:not(.is-scrolled) .site-header__logo .logo-mark {
-    fill: #FFFFF1;
-  }
-  .home-page:has(.hero__slide--2.is-active) .site-header:not(.is-scrolled) .site-header__cta {
-    text-decoration-color: #FFFFF1;
-  }
-}
 .home-page .site-header.is-scrolled {
   color: var(--brand-burgundy);
 }
@@ -746,10 +723,10 @@ button {
 }
 
 .hero__dot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  border: 2px solid #FFFFFF;
+  border: 1.5px solid #FFFFFF;
   background: transparent;
   box-shadow: 0 1px 6px rgba(112, 28, 48, 0.35);
   padding: 0;
@@ -758,7 +735,7 @@ button {
 
 .hero__dot.is-active {
   background: #FFFFFF;
-  transform: scale(1.2);
+  transform: scale(1.15);
 }
 
 @media (max-width: 900px) {
@@ -807,8 +784,8 @@ button {
     padding-top: calc(var(--hh) / 2 + 32.7vw + 18px);
   }
   .hero__slide--2 .hero__cta {
-    font-size: 1rem;
-    letter-spacing: 0.05em;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
   }
   .hero__slide--2 .hero__cta svg { width: 1.1em; height: 1.1em; }
 }
