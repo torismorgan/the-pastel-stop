@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Events — thepastelstop.</title>
-<meta name="description" content="Events from The Pastel Stop: gatherings and moments worth showing up for, starting with The Last Bloom of Summer in Lethbridge, AB.">
+<meta name="description" content="Events and community experiences from The Pastel Stop: join The One More Stop, a 30-day virtual challenge, or look back on The Last Bloom of Summer in Lethbridge, AB.">
 <link rel="canonical" href="https://thepastelstop.com/events">
 <meta property="og:site_name" content="The Pastel Stop">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Events — thepastelstop.">
-<meta property="og:description" content="Events from The Pastel Stop: gatherings and moments worth showing up for, starting with The Last Bloom of Summer in Lethbridge, AB.">
+<meta property="og:description" content="Events and community experiences from The Pastel Stop: join The One More Stop, a 30-day virtual challenge, or look back on The Last Bloom of Summer in Lethbridge, AB.">
 <meta property="og:url" content="https://thepastelstop.com/events">
 <meta property="og:image" content="https://thepastelstop.com/asset/opt/og-share.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Four women together in a wildflower field, with the thepastelstop. wordmark.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Events — thepastelstop.">
-<meta name="twitter:description" content="Events from The Pastel Stop: gatherings and moments worth showing up for, starting with The Last Bloom of Summer in Lethbridge, AB.">
+<meta name="twitter:description" content="Events and community experiences from The Pastel Stop: join The One More Stop, a 30-day virtual challenge, or look back on The Last Bloom of Summer in Lethbridge, AB.">
 <meta name="twitter:image" content="https://thepastelstop.com/asset/opt/og-share.jpg">
 <link rel="icon" href="favicon.svg?v=6" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=6" type="image/png" sizes="32x32">
@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#FFFFF1">
 <link rel="preload" href="asset/fonts/league-spartan-normal-500-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="asset/fonts/poppins-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=274">
+<link rel="stylesheet" href="styles.css?v=276">
 </head>
 <body class="events-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -95,19 +95,49 @@
     </div>
     -->
 
-    <div class="events-featured">
-      <div class="events-featured__media">
-        <div class="events-featured__image">
-          <img src="asset/opt/last-bloom-post-card.webp" alt="A postcard collage for The Last Bloom of Summer: white parasols, tulips, lemons, and a photo from the event." loading="lazy" decoding="async">
+    <!-- Each event is one <article class="events-featured"> inside a group below.
+         To add one: copy an article, drop it in "Happening now & upcoming" (or move it to "Past events" when it ends),
+         and set data-event-type ("virtual" or "in-person") and data-event-status ("ongoing", "upcoming" or "past").
+         Meta line pattern:  TYPE &bull; DATE &bull; PLACE (for ongoing virtual events: TYPE &bull; ONLINE, with the date range on its own __dates line).  Badge text: Ongoing / Upcoming / Past.
+         Optional modifier on __image: events-featured__image--portrait for tall artwork (shown uncropped). -->
+
+    <div class="events-group" id="happening-now">
+      <h2 class="events-group__title">Happening now</h2>
+
+      <article class="events-featured" data-event-type="virtual" data-event-status="ongoing">
+        <div class="events-featured__media">
+          <div class="events-featured__image events-featured__image--portrait">
+            <img src="asset/opt/one-more-stop-720.webp" srcset="asset/opt/one-more-stop-720.webp 720w, asset/opt/one-more-stop.webp 1080w" sizes="(max-width: 900px) 92vw, 480px" width="1080" height="1350" alt="A billboard against a blue sky reading &ldquo;one more stop: a 30-day challenge to make the most of what&rsquo;s left of the year. Nov edition.&rdquo;" loading="lazy" decoding="async">
+          </div>
+          <span class="events-featured__badge">Ongoing</span>
         </div>
-        <span class="events-featured__badge">Featured</span>
-      </div>
-      <div class="events-featured__body">
-        <h3 class="events-featured__title">The Last Bloom<br>Of Summer</h3>
-        <p class="events-featured__meta">DINNER &bull; AUG 30 &bull; LETHBRIDGE, AB</p>
-        <p class="events-featured__desc">One last gathering to hold onto summer a little longer &mdash; good food, good company, and a night worth remembering.</p>
-        <a class="events-featured__link" href="/last-bloom-recap">See full recap &rarr;</a>
-      </div>
+        <div class="events-featured__body">
+          <h3 class="events-featured__title">The One<br>More Stop</h3>
+          <p class="events-featured__meta">VIRTUAL COMMUNITY &bull; ONLINE</p>
+          <p class="events-featured__desc"><strong>30 days. One goal.</strong> A little accountability, a little encouragement, and a community to finish the year alongside.</p>
+          <p class="events-featured__dates">November 20 &ndash; December 19, 2026.</p>
+          <a class="events-featured__link" href="https://ig.me/j/VJI1Yux1ZsHOJ59W/" data-join-link target="_blank" rel="noopener noreferrer">Join the Challenge &rarr;</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="events-group" id="past-events">
+      <h2 class="events-group__title">Past events</h2>
+
+      <article class="events-featured" data-event-type="in-person" data-event-status="past">
+        <div class="events-featured__media">
+          <div class="events-featured__image">
+            <img src="asset/opt/last-bloom-post-card.webp" alt="A postcard collage for The Last Bloom of Summer: white parasols, tulips, lemons, and a photo from the event." loading="lazy" decoding="async">
+          </div>
+          <span class="events-featured__badge">Past</span>
+        </div>
+        <div class="events-featured__body">
+          <h3 class="events-featured__title">The Last Bloom<br>Of Summer</h3>
+          <p class="events-featured__meta">DINNER &bull; AUG 30 &bull; LETHBRIDGE, AB</p>
+          <p class="events-featured__desc">One last gathering to hold onto summer a little longer &mdash; good food, good company, and a night worth remembering.</p>
+          <a class="events-featured__link" href="/last-bloom-recap">See full recap &rarr;</a>
+        </div>
+      </article>
     </div>
 
   </section>

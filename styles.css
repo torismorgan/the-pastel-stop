@@ -502,9 +502,17 @@ button {
   object-position: center 20%;
 }
 
+.hero__slide--2 {
+  /* sky tone sampled from the One More Stop artwork so its edges melt into the slide */
+  background: linear-gradient(180deg, #92a6c0 0%, #86a8c6 100%);
+}
+
 .hero__slide--2 .hero__media {
+  /* portrait billboard artwork: shown whole, on the right, with the text on the left */
+  object-fit: contain;
   object-position: right center;
-  background: linear-gradient(180deg, #bfe0fb 0%, #8fc4f6 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%);
+  mask-image: linear-gradient(to right, transparent 0, #000 14%);
 }
 
 .hero__scrim {
@@ -544,15 +552,20 @@ button {
 
 .hero__slide--2 .hero__content {
   justify-content: center;
-  max-width: 720px;
+  /* leave room for the artwork (as wide as 80% of the slide height) on the right */
+  max-width: min(720px, calc(100% - 72svh));
   /* keep the text block clear of the logo/header on every screen size */
   padding-top: clamp(104px, 15vh, 170px);
 }
 
-@media (min-width: 1200px) {
-  /* on wide screens let "The Last Bloom" sit on one line instead of two */
-  .hero__slide--2 .hero__content { max-width: 980px; }
+.hero__slide--2 .hero__script {
+  font-size: clamp(2.6rem, min(5.2vw, 9vh), 4.6rem);
 }
+
+.hero__slide--2 .hero__display-main {
+  font-size: clamp(3rem, min(7.5vw, 11vh), 6rem);
+}
+
 
 .hero__eyebrow {
   font-family: var(--font-ui);
@@ -605,6 +618,22 @@ button {
   font-size: 1.05rem;
   color: #FFFFFF;
   margin: 22px 0 0;
+}
+
+/* One More Stop slide: lead line, supporting copy and dates */
+.hero__subline--lead {
+  font-weight: 600;
+}
+.hero__subline--body {
+  max-width: 34ch;
+  margin-top: 10px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+.hero__subline--dates {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
 }
 
 .hero__cta {
@@ -672,15 +701,62 @@ button {
   }
 }
 
+@media (max-width: 900px) and (orientation: portrait) {
+  /* One More Stop slide: the whole billboard stays visible across the top, copy sits over the sky/pole below it */
+  .hero__slide--2 .hero__media {
+    object-fit: contain;
+    object-position: center top;
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+    filter: none;
+  }
+  .hero__slide--2 .hero__scrim {
+    background: linear-gradient(0deg, rgba(24, 44, 76, 0.78) 0%, rgba(24, 44, 76, 0.55) 30%, rgba(24, 44, 76, 0) 52%);
+  }
+  .hero__slide--2 .hero__content {
+    justify-content: flex-end;
+    max-width: 100%;
+    padding-top: 0;
+    padding-bottom: 64px;
+  }
+  /* the artwork already carries the title, so on small screens it stays for screen readers only */
+  .hero__slide--2 .hero__eyebrow,
+  .hero__slide--2 .hero__script,
+  .hero__slide--2 .hero__display {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .hero__slide--2 .hero__subline--lead {
+    margin-top: 0;
+  }
+  .hero__slide--2 .hero__cta {
+    margin-top: 18px;
+  }
+}
+
+/* short phones: the supporting sentence is already on the artwork and on /events, so drop it to keep clear of the billboard */
+@media (max-width: 640px) and (max-height: 760px) and (orientation: portrait) {
+  .hero__slide--2 .hero__subline--body {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .hero {
     height: 72svh;
     min-height: 540px;
   }
-  .hero__slide--1 .hero__content,
-  .hero__slide--2 .hero__content {
+  .hero__slide--1 .hero__content {
     padding-bottom: 88px;
     max-width: 100%;
+  }
+  .hero__slide--2 .hero__content {
+    padding-bottom: 56px;
   }
   .hero__eyebrow {
     margin-bottom: 46px;
@@ -694,9 +770,6 @@ button {
   }
   .hero__media {
     filter: saturate(0.8) brightness(0.98) contrast(0.96);
-  }
-  .hero__slide--2 .hero__media {
-    object-position: 68% center;
   }
 }
 
@@ -2898,6 +2971,27 @@ button {
 
 .events-featured__media { position: relative; }
 
+/* Event groups ("Happening now", "Past events", ...) */
+.events-group {
+  margin-top: clamp(48px, 7vw, 88px);
+}
+.events-group:first-of-type {
+  margin-top: clamp(36px, 5vw, 64px);
+}
+.events-group__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.1;
+  color: var(--dearher-ink);
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid rgba(41, 120, 204, 0.28);
+}
+.events-group .events-featured {
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
 .events-featured__image {
   border-radius: 8px;
   overflow: hidden;
@@ -2919,6 +3013,12 @@ button {
   background: var(--brand-pink);
   border-radius: 8px 0 14px 0;
   padding: 10px 20px;
+}
+
+/* tall artwork (e.g. the One More Stop billboard) is shown whole, never cropped */
+.events-featured__image--portrait {
+  aspect-ratio: 4 / 5;
+  max-width: 480px;
 }
 
 .events-featured__image img {
@@ -2953,6 +3053,18 @@ button {
   color: var(--dearher-ink);
   max-width: 42ch;
   margin: 0 0 28px;
+}
+
+.events-featured__dates {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--dearher-ink);
+  margin: -12px 0 28px;
+}
+
+.events-featured__desc strong {
+  font-weight: 700;
 }
 
 .events-featured__link {
