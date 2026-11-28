@@ -95,6 +95,7 @@
 :root {
   /* Permanent brand */
   --brand-pink: #ED86C3;
+  --brand-burgundy: #701C30;   /* brandmark / favicon / logo colour */
   --text-primary: #3F352D;
   --text-secondary: #6E6A61;
   --background-secondary: #FFFFFF;
@@ -274,6 +275,46 @@ button {
   color: var(--text-primary);
 }
 
+/* Homepage: cream (white) header over the hero photo, burgundy once the bar turns cream on scroll */
+.home-page .site-header:not(.is-scrolled) {
+  color: #FFFFF1;
+}
+.home-page .site-header:not(.is-scrolled) .site-header__logo .logo-mark {
+  fill: #FFFFF1;
+}
+.home-page .site-header:not(.is-scrolled) .site-header__cta {
+  text-decoration-color: #FFFFF1;
+}
+/* slide 2 (billboard) is light grey/blue, so the header goes burgundy while it is showing */
+.home-page:has(.hero__slide--2.is-active) .site-header:not(.is-scrolled) {
+  color: var(--brand-burgundy);
+}
+.home-page:has(.hero__slide--2.is-active) .site-header:not(.is-scrolled) .site-header__logo .logo-mark {
+  fill: var(--brand-burgundy);
+}
+.home-page:has(.hero__slide--2.is-active) .site-header:not(.is-scrolled) .site-header__cta {
+  text-decoration-color: var(--brand-burgundy);
+}
+/* landscape artwork: the header now sits on the blue sky above the billboard, so the whole header (brandmark included) is cream.
+   To try burgundy instead, change #FFFFF1 below to var(--brand-burgundy). */
+@media (min-width: 901px), (orientation: landscape) {
+  .home-page:has(.hero__slide--2.is-active) .site-header:not(.is-scrolled) {
+    color: #FFFFF1;
+  }
+  .home-page:has(.hero__slide--2.is-active) .site-header:not(.is-scrolled) .site-header__logo .logo-mark {
+    fill: #FFFFF1;
+  }
+  .home-page:has(.hero__slide--2.is-active) .site-header:not(.is-scrolled) .site-header__cta {
+    text-decoration-color: #FFFFF1;
+  }
+}
+.home-page .site-header.is-scrolled {
+  color: var(--brand-burgundy);
+}
+.home-page .site-header.is-scrolled .site-header__cta {
+  text-decoration-color: var(--brand-burgundy);
+}
+
 .site-header__logo {
   display: block;
   line-height: 0;
@@ -286,7 +327,7 @@ button {
 }
 
 .site-header__logo .logo-mark {
-  fill: currentColor;
+  fill: var(--brand-burgundy);
   transition: fill var(--header-transition) var(--ease-editorial);
 }
 
@@ -499,30 +540,24 @@ button {
 }
 
 .hero__slide--1 .hero__media {
-  object-position: center 20%;
+  object-position: center 25%;
 }
 
 .hero__slide--2 {
-  /* sky tone sampled from the One More Stop artwork so its edges melt into the slide */
-  background: linear-gradient(180deg, #92a6c0 0%, #86a8c6 100%);
+  /* only shows above the artwork on tall phones; sampled from the artwork's own sky */
+  background: #90a4be;
 }
 
+/* One More Stop: the billboard artwork fills the whole slide; the only text is the CTA below the billboard */
 .hero__slide--2 .hero__media {
-  /* portrait billboard artwork: shown whole, on the right, with the text on the left */
-  object-fit: contain;
-  object-position: right center;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%);
-  mask-image: linear-gradient(to right, transparent 0, #000 14%);
+  object-fit: cover;
+  object-position: center 50%;
 }
 
 .hero__scrim {
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-
-.hero__slide--1 .hero__scrim {
-  background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.35) 100%);
 }
 
 .hero__content {
@@ -540,32 +575,84 @@ button {
   text-align: center;
 }
 
+/* Homepage wordmark: the full "thepastelstop." logo, cream, set oversized across the photo like a magazine masthead */
 .hero__slide--1 .hero__title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(3.4rem, 13vw, 10rem);
-  line-height: 0.95;
-  color: var(--season-soft);
   margin: 0;
-  letter-spacing: -0.01em;
+  width: 100%;
+  line-height: 0;
+  color: #FFFFF1;
+}
+
+.hero__wordmark {
+  display: block;
+  width: 100%;
+  max-width: 1700px;
+  height: auto;
+  margin: 0 auto;
+  /* a whisper of burgundy keeps the cream letters readable where they cross the cream dress */
+  filter: drop-shadow(0 2px 14px rgba(112, 28, 48, 0.28));
+}
+
+/* desktop: sits low on the photo, nearly edge to edge */
+@media (min-width: 901px) {
+  .hero__slide--1 .hero__content {
+    padding-left: clamp(24px, 3.5vw, 56px);
+    padding-right: clamp(24px, 3.5vw, 56px);
+    padding-bottom: clamp(64px, 10vh, 108px);
+  }
+  /* a touch smaller than edge to edge */
+  .hero__slide--1 .hero__wordmark {
+    width: 90%;
+  }
+}
+
+.hero__slide--2 {
+  /* how many screen pixels one pixel of the 1366x768 artwork takes up (it is cover-fitted to the slide) */
+  --art: max(calc(100vw / 1366), calc(100svh / 768));
+  /* the billboard is nudged down by this much so the header sits on the blue sky, not on the billboard */
+  --shift: clamp(80px, 12svh, 140px);
+}
+
+/* desktop: the artwork is moved down by --shift; the strip it leaves at the top is the artwork's own top rows of sky, stretched */
+.hero__slide--2 .hero__media {
+  top: var(--shift);
+  bottom: calc(-1 * var(--shift));
+  height: auto;
+  /* soften the join between the stretched sky strip and the artwork (the billboard's top edge starts ~39px below) */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 30px);
+}
+.hero__slide--2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--shift) + 24px);
+  background: url("asset/opt/one-more-stop-landscape-1366.webp") center top / calc(1366 * var(--art)) calc(27 * (var(--shift) + 24px)) no-repeat;
+  filter: blur(6px);
 }
 
 .hero__slide--2 .hero__content {
-  justify-content: center;
-  /* leave room for the artwork (as wide as 80% of the slide height) on the right */
-  max-width: min(720px, calc(100% - 72svh));
-  /* keep the text block clear of the logo/header on every screen size */
-  padding-top: clamp(104px, 15vh, 170px);
+  justify-content: flex-start;
+  /* lines up with the left edge of the type on the billboard... */
+  padding-left: max(24px, calc(520 * var(--art) - (1366 * var(--art) - 100vw) / 2));
+  /* ...and starts just below the bottom edge of the billboard and its brackets */
+  padding-top: min(calc(227 * var(--art) + 50svh + var(--shift)), calc(100svh - 110px));
+  padding-bottom: 0;
 }
 
-.hero__slide--2 .hero__script {
-  font-size: clamp(2.6rem, min(5.2vw, 9vh), 4.6rem);
+.hero__slide--2 .hero__cta {
+  margin-top: 0;
+  color: var(--brand-burgundy);
+  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+  text-decoration-thickness: 2px;
 }
 
-.hero__slide--2 .hero__display-main {
-  font-size: clamp(3rem, min(7.5vw, 11vh), 6rem);
+.hero__slide--2 .hero__cta svg {
+  width: 1.25em;
+  height: 1.25em;
 }
-
 
 .hero__eyebrow {
   font-family: var(--font-ui);
@@ -620,22 +707,6 @@ button {
   margin: 22px 0 0;
 }
 
-/* One More Stop slide: lead line, supporting copy and dates */
-.hero__subline--lead {
-  font-weight: 600;
-}
-.hero__subline--body {
-  max-width: 34ch;
-  margin-top: 10px;
-  font-size: 0.98rem;
-  line-height: 1.5;
-}
-.hero__subline--dates {
-  margin-top: 12px;
-  font-size: 0.9rem;
-  letter-spacing: 0.02em;
-}
-
 .hero__cta {
   display: inline-flex;
   align-items: center;
@@ -675,21 +746,23 @@ button {
 }
 
 .hero__dot {
-  width: 9px;
-  height: 9px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  border: 1.5px solid var(--season-soft);
+  border: 2px solid #FFFFFF;
   background: transparent;
+  box-shadow: 0 1px 6px rgba(112, 28, 48, 0.35);
   padding: 0;
   transition: background-color 220ms var(--ease-editorial), transform 220ms var(--ease-editorial);
 }
 
 .hero__dot.is-active {
-  background: var(--season-soft);
-  transform: scale(1.15);
+  background: #FFFFFF;
+  transform: scale(1.2);
 }
 
 @media (max-width: 900px) {
+  .hero__slide--1 .hero__content { padding-bottom: 160px; }
   .hero__eyebrow {
     margin-bottom: 56px;
   }
@@ -702,47 +775,58 @@ button {
 }
 
 @media (max-width: 900px) and (orientation: portrait) {
-  /* One More Stop slide: the whole billboard stays visible across the top, copy sits over the sky/pole below it */
-  .hero__slide--2 .hero__media {
-    object-fit: contain;
-    object-position: center top;
-    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
-    filter: none;
+  /* One More Stop on tablets and phones: the whole billboard stays visible and sits in the middle of the slide.
+     Spare height above and below it is filled with a soft blur of the artwork's own sky (and pole). */
+  .hero__slide--2 {
+    --hh: 100svh;               /* slide height */
+    --edge: calc((100% - 125vw) / 2);   /* spare height above (and below) the artwork */
   }
-  .hero__slide--2 .hero__scrim {
-    background: linear-gradient(0deg, rgba(24, 44, 76, 0.78) 0%, rgba(24, 44, 76, 0.55) 30%, rgba(24, 44, 76, 0) 52%);
+  .hero__slide--2 .hero__media {
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    /* fade the artwork's top and bottom edges into the blurred fill (mask box = whole slide) */
+    -webkit-mask-image: linear-gradient(to bottom, transparent var(--edge), #000 calc(var(--edge) + 110px), #000 calc(100% - var(--edge) - 110px), transparent calc(100% - var(--edge)));
+    mask-image: linear-gradient(to bottom, transparent var(--edge), #000 calc(var(--edge) + 110px), #000 calc(100% - var(--edge) - 110px), transparent calc(100% - var(--edge)));
+  }
+  .hero__slide--2::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    height: auto;
+    background: url("asset/opt/one-more-stop.webp") center / 100% 100% no-repeat;
+    filter: blur(22px);
   }
   .hero__slide--2 .hero__content {
-    justify-content: flex-end;
-    max-width: 100%;
-    padding-top: 0;
-    padding-bottom: 64px;
-  }
-  /* the artwork already carries the title, so on small screens it stays for screen readers only */
-  .hero__slide--2 .hero__eyebrow,
-  .hero__slide--2 .hero__script,
-  .hero__slide--2 .hero__display {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .hero__slide--2 .hero__subline--lead {
-    margin-top: 0;
+    justify-content: flex-start;
+    padding-left: clamp(28px, 7vw, 56px);
+    padding-bottom: 0;
+    /* just under the billboard's bottom edge and brackets: half the slide + 33% of the width + a small gap */
+    padding-top: calc(var(--hh) / 2 + 32.7vw + 18px);
   }
   .hero__slide--2 .hero__cta {
-    margin-top: 18px;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
   }
+  .hero__slide--2 .hero__cta svg { width: 1.1em; height: 1.1em; }
 }
 
-/* short phones: the supporting sentence is already on the artwork and on /events, so drop it to keep clear of the billboard */
-@media (max-width: 640px) and (max-height: 760px) and (orientation: portrait) {
-  .hero__slide--2 .hero__subline--body {
-    display: none;
+/* nearly square screens: fill the slide instead of letterboxing */
+@media (max-width: 900px) and (orientation: portrait) and (min-aspect-ratio: 4/5) {
+  .hero__slide--2 .hero__media {
+    object-fit: cover;
+    object-position: center 50%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hero__slide--2::before { display: none; }
+  .hero__slide--2 .hero__media { top: 0; bottom: 0; height: 100%; }
+  .hero__slide--2 .hero__content {
+    justify-content: flex-end;
+    padding-top: 0;
+    padding-bottom: 56px;
   }
 }
 
@@ -752,11 +836,8 @@ button {
     min-height: 540px;
   }
   .hero__slide--1 .hero__content {
-    padding-bottom: 88px;
+    padding-bottom: 160px;
     max-width: 100%;
-  }
-  .hero__slide--2 .hero__content {
-    padding-bottom: 56px;
   }
   .hero__eyebrow {
     margin-bottom: 46px;
@@ -767,9 +848,6 @@ button {
   .hero__display {
     gap: 10px;
     margin-top: 14px;
-  }
-  .hero__media {
-    filter: saturate(0.8) brightness(0.98) contrast(0.96);
   }
 }
 
@@ -4058,6 +4136,7 @@ button {
 .pause-page { background: #3F170E; --pause-cream: #FFFAEA; }
 .pause-page .site-header:not(.is-scrolled) { color: var(--pause-cream); }
 .pause-page .site-header:not(.is-scrolled) .site-header__logo { color: var(--pause-cream); }
+.pause-page .site-header:not(.is-scrolled) .site-header__logo .logo-mark { fill: var(--pause-cream); }  /* dark page: keep the brandmark light until the bar turns cream */
 .pause-page .site-header:not(.is-scrolled) .site-header__cta { text-decoration-color: currentColor; }
 
 .pause-hero {
@@ -4539,6 +4618,7 @@ button {
 /* Phones: keep the hero a bit shorter than the screen so "currently at the stop" peeks in below it. */
 @media (max-width: 760px) {
   .hero { height: 84svh; min-height: 480px; }
+  .hero__slide--2 { --hh: max(84svh, 480px); }  /* keep in step with the hero height above */
   .stop-section { padding-top: 44px; }
 }
 
